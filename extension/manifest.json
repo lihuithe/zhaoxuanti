@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "找选题 · 知乎首页采集",
+  "version": "1.3.0",
+  "description": "支持自动滚动和手动启停采集，保存知乎首页推荐标题、链接、赞同数、评论数、收藏数和喜欢数，导出本地 CSV。",
+  "permissions": ["storage"],
+  "action": { "default_popup": "popup.html", "default_title": "找选题" },
+  "background": { "service_worker": "worker.js" },
+  "content_scripts": [{
+    "matches": ["https://www.zhihu.com/*"],
+    "js": ["content.js"]
+  }]
+}

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>找选题 · 深度视频选题分析</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/papa.js"></script>
+    <script defer src="/data.js"></script>
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <span class="brand"
+          ><svg viewBox="0 0 36 36">
+            <rect width="36" height="36" rx="11" fill="#087c63" />
+            <path
+              d="M8 10h20L18 26H8l10-12"
+              fill="none"
+              stroke="#fff"
+              stroke-width="3"
+              stroke-linejoin="round"
+            />
+            <circle cx="26" cy="25" r="3" fill="#bdf888" /></svg
+          >找选题</span
+        ><span class="sub">深度视频工作台</span><span class="spacer"></span
+        ><span id="engine">Jev · 本地服务</span
+        ><button id="settings">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 7h10m4 0h4M3 17h4m4 0h10" />
+            <circle cx="15" cy="7" r="2" />
+            <circle cx="9" cy="17" r="2" /></svg
+          >模型设置
+        </button>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <h1>选题分析</h1>
+          <p>导入知乎推荐数据，筛选符合创作方向的深度视频选题。</p>
+        </div>
+        <button id="demo">试用示例数据 ↗</button>
+      </div>
+      <div class="workspace">
+        <aside class="panel">
+          <h2>分析设置</h2>
+          <fieldset id="inputs">
+            <input type="file" id="file" accept=".csv,text/csv" hidden />
+            <button id="drop">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"
+                /></svg
+              ><strong id="filename">拖入 CSV 或点击上传</strong
+              ><span id="fileinfo">支持知乎采集插件导出的文件</span>
+            </button>
+            <label for="topics">目标类型</label>
+            <input id="topics" value="职场" placeholder="职场，AI，人际关系" />
+            <p>用中英文逗号分隔，命中任意一项即匹配</p>
+            <label for="rubric"
+              >选题判断标准 <button id="reset">恢复默认</button></label
+            >
+            <textarea id="rubric" rows="6" maxlength="3000"></textarea>
+            <div class="pair">
+              <label
+                >每批数量<select id="batch">
+                  <option>1</option>
+                  <option>5</option>
+                  <option selected>10</option>
+                  <option>20</option>
+                </select></label
+              ><label
+                >并发请求<select id="parallel">
+                  <option>1</option>
+                  <option>2</option>
+                  <option selected>3</option>
+                  <option>4</option>
+                </select></label
+              >
+            </div>
+          </fieldset>
+          <button id="run" class="primary">开始分析</button>
+          <p class="note">
+            分析时向 Jev 发送标题、互动数据和判断设置。链接留在本机。
+          </p>
+        </aside>
+        <section>
+          <div class="metrics panel">
+            <div>全部选题<b id="total">0</b></div>
+            <div>类型匹配<b id="match">0</b></div>
+            <div>值得制作<b id="yes">0</b></div>
+            <div>分析失败<b id="fail">0</b></div>
+          </div>
+          <div class="panel results">
+            <div class="bar">
+              <h2>分析结果</h2>
+              <span class="spacer"></span
+              ><button id="allCSV" disabled>导出全部</button
+              ><button id="bestCSV" disabled>导出值得制作</button>
+            </div>
+            <div class="progress">
+              <span id="message" role="status">等待导入 CSV</span
+              ><button id="retry" hidden>重试失败项</button
+              ><span id="percent">0%</span>
+            </div>
+            <div class="track"><div id="fill"></div></div>
+            <div class="tabs">
+              <div id="filters">
+                <button class="selected">全部</button><button>类型匹配</button
+                ><button>值得制作</button><button>失败</button>
+              </div>
+              <select id="sort" aria-label="排序">
+                <option>原始顺序</option>
+                <option>评分从高到低</option>
+              </select>
+            </div>
+            <div id="empty">
+              <svg viewBox="0 0 152 122" aria-hidden="true">
+                <ellipse cx="76" cy="106" rx="58" ry="7" fill="#e7f2ed" />
+                <g transform="rotate(-11 70 68)">
+                  <rect
+                    x="32"
+                    y="20"
+                    width="71"
+                    height="83"
+                    rx="8"
+                    fill="#d6eee5"
+                    stroke="#8bc4b0"
+                  />
+                </g>
+                <rect
+                  x="49"
+                  y="15"
+                  width="70"
+                  height="88"
+                  rx="8"
+                  fill="#fff"
+                  stroke="#73b09b"
+                />
+                <path
+                  d="M62 33h29M62 44h43M62 55h22"
+                  stroke="#a7cfc1"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M65 86V75m11 11V69m11 17V64"
+                  stroke="#299b79"
+                  stroke-width="6"
+                />
+                <path
+                  d="M109 53l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"
+                  fill="#0c8064"
+                />
+                <path
+                  d="M132 35v14m-7-7h14M21 49v12m-6-6h12"
+                  stroke="#71b9a0"
+                  stroke-width="2"
+                />
+              </svg>
+              <h3>还没有选题</h3>
+              <p>导入文件后，可以在这里预览标题和互动数据。</p>
+            </div>
+            <div id="list"></div>
+            <div id="pager" hidden>
+              <button id="prev">上一页</button><span id="page"></span
+              ><button id="next">下一页</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <dialog id="config">
+      <h2>模型设置</h2>
+      <p>TypeSafe · jev-latest</p>
+      <label for="key">API Key（明文）</label
+      ><textarea
+        id="key"
+        rows="4"
+        autocomplete="off"
+        spellcheck="false"
+      ></textarea>
+      <p>密钥保存在本机 .env 文件中。共享屏幕时请关闭此窗口。</p>
+      <div class="bar">
+        <span id="configError"></span><span class="spacer"></span
+        ><button id="close">取消</button
+        ><button class="primary" id="save">保存配置</button>
+      </div>
+    </dialog>
+  </body>
+</html>

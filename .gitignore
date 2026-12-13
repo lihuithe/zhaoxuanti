@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+
+.env
+.env.*
+
+# Local builds and user data
+*.zip
+*.csv
+!analyzer/示例.csv
+*.log

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>找选题</title>
+<link rel="stylesheet" href="popup.css">
+<header><strong>找选题</strong><span id="status">读取中</span></header>
+<section>
+  知乎首页 · 已保存
+  <div><b id="count">0</b> 条</div>
+  <p id="hint" role="status"></p>
+</section>
+<div class="controls">
+  <button id="toggle" disabled>开始采集</button>
+  <button id="scroll" aria-pressed="false" disabled>自动滚动</button>
+</div>
+<label class="speed" for="speed">
+  滚动速度
+  <input id="speed" type="number" min="20" max="10000" step="1" value="720" required>
+  像素/秒
+</label>
+<div id="speedError" role="alert" hidden>请输入 20 到 10000 之间的整数</div>
+<button id="save" disabled>导出 CSV</button>
+<footer>最近采集<button id="clear" disabled>清空记录</button></footer>
+<ol></ol>
+<script src="csv.js"></script>
+<script src="popup.js"></script>
+</html>
